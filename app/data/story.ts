@@ -1,6 +1,8 @@
 import type { Accent, PhotoFilter, StoryKind, Tone } from "../types";
 
 export const kinds: Array<{ id: StoryKind; label: string; icon: string; prompt: string }> = [
+  // Listed first for the year-end season: one receipt about two people, partner or best friend.
+  { id: "us", label: "Our Year", icon: "∞", prompt: "Us, this year" },
   { id: "friendship", label: "Our Friendship", icon: "♡", prompt: "Mook & Ploy" },
   { id: "month", label: "My Month", icon: "◷", prompt: "August was a beautiful mess" },
   { id: "trip", label: "Our Trip", icon: "⌁", prompt: "Chiang Mai with the best people" },
@@ -13,6 +15,11 @@ export const kinds: Array<{ id: StoryKind; label: string; icon: string; prompt: 
 export const newLine = { label: "A new memory", quantity: "× +1" };
 
 export const storyLines: Record<StoryKind, Record<Tone, Array<[string, string]>>> = {
+  us: {
+    warm: [["Photos of us I kept", "× 214"], ["Meals we shared", "× 96"], ["Inside jokes added", "× 12"], ["Days I was glad it was you", "× ALL"]],
+    funny: [["Anything is fine dinners", "× 148"], ["Shows we never finished", "× 9"], ["Photos you made me retake", "× 63"], ["Arguments won by me", "× 0"]],
+    honest: [["Hard days you sat with me", "× 7"], ["Apologies that meant it", "× 5"], ["Things we figured out", "× 11"], ["Times we chose us again", "× EVERY TIME"]],
+  },
   friendship: {
     warm: [["Late-night calls", "× 47"], ["Times you showed up", "× ∞"], ["Tiny things you remembered", "× 28"], ["Years of choosing each other", "× MORE"]],
     funny: [["Plans we cancelled", "× 12"], ["Bad jokes that still worked", "× 999"], ["Screenshots without context", "× 84"], ["Meals we said we'd split", "× NEVER"]],

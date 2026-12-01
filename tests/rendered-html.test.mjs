@@ -34,7 +34,7 @@ test("server-renders the Papermint DIY editor", async () => {
   assert.match(html, /<html lang="th">/i);
   assert.match(html, /<title>Papermint Stories — Some moments deserve a receipt<\/title>/i);
   assert.match(html, /Story Receipt Maker/);
-  assert.match(html, /DIY RECEIPT MAKER/);
+  assert.match(html, /YEAR-END RECEIPTS/);
   assert.match(html, /DRAG · DROP · CLICK/);
   assert.match(html, /aria-label="Receipt content"/);
   assert.match(html, /aria-label="Interactive receipt canvas"/);

@@ -133,8 +133,16 @@ The local development server normally runs at `http://localhost:3000`.
   limit the route answers 429 before calling Claude. Counting is read-then-write,
   so a parallel burst can slip a few past; an R2 error lets the call through.
   Still set a monthly spend limit on the key in the Claude Console.
-- Six story types: the five originals plus "My Year", whose template ("Year in
-  review") is listed first for the year-end recap season.
+- Seven story types: the five originals, "My Year", and "Our Year" (`us`) — one
+  receipt about two people, partner or best friend, the year-end launch audience.
+  Its template ("Our year") and chip are listed first; the home copy speaks to it.
+  A kind id's first letter must stay unique: the look QR encodes it as one letter.
+- Anonymous counts (`app/lib/stats.ts`, `/api/stats`): the browser beacons an
+  event name (visit, export, share_link, share_visit, qr_visit) and the route adds
+  one to `stats/<UTC day>/<event>` in the HANDOFF bucket. No cookie, id or address
+  is read or stored. `GET /api/stats` returns the daily totals as JSON, with no
+  login. Read-then-write and open to anyone, so a signal, not an audit. These
+  objects carry no expiry and are never swept.
 - Stickers can be added, selected, moved, rotated, resized, and removed. On
   touch, two fingers pinch to resize and twist to rotate; lifting one finger
   hands control back to dragging rather than ending the gesture.

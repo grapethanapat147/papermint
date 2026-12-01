@@ -22,6 +22,7 @@ import { formatIssued } from "./data/story";
 import { composeReceipt } from "./lib/compose";
 import { decodeLook, lookUrl, storyFromLook } from "./lib/look";
 import { loadDraft, saveDraft } from "./lib/storage";
+import { track } from "./lib/stats";
 import type { SharedStory, ToolTab } from "./types";
 
 export default function StoriesHome() {
@@ -80,6 +81,7 @@ export default function StoriesHome() {
     // A `?h=` handoff wins over everything: the person clicked their own link to
     // carry this draft here, photo included. Then a shared `#s=` link, then the
     // draft already on this device.
+    track("visit");
     const handoffId = new URLSearchParams(window.location.search).get("h");
     if (handoffId) {
       let cancelled = false;
@@ -99,6 +101,7 @@ export default function StoriesHome() {
     const match = window.location.hash.match(/^#s=([^&]+)/);
     const shared = match ? decodeStory(match[1]) : null;
     if (shared) {
+      track("share_visit");
       resetHistory();
       hydrateDraft(shared, true);
       hydrateStickers(shared.stickers ?? []);
@@ -109,6 +112,7 @@ export default function StoriesHome() {
     const scanned = window.location.hash.match(/^#t=([^&]+)/);
     const look = scanned ? decodeLook(scanned[1]) : null;
     if (look) {
+      track("qr_visit");
       resetHistory();
       const saved = loadDraft();
       applyStory(storyFromLook(look, saved));
@@ -218,19 +222,21 @@ export default function StoriesHome() {
   }
 
   async function copyStoryLink() {
+    track("share_link");
     await navigator.clipboard?.writeText(buildShareUrl());
     setCopied(true); window.setTimeout(() => setCopied(false), 1700);
   }
 
   async function nativeShare() {
     const url = buildShareUrl();
-    if (navigator.share) await navigator.share({ title: `${activeKind.label} · Papermint Stories`, text: "Add your line item to our story receipt.", url });
+    if (navigator.share) { track("share_link"); await navigator.share({ title: `${activeKind.label} · Papermint Stories`, text: "Add your line item to our story receipt.", url }); }
     else await copyStoryLink();
   }
 
 
 
   function downloadStory(preset: Parameters<typeof renderStoryPng>[2] = "story") {
+    track("export");
     return renderStoryPng(
       {
         kind, edition, accent, paperTone, decoration, fontStyle, textScale,
@@ -257,9 +263,9 @@ export default function StoriesHome() {
 
       <section className="stories-hero webapp-workspace">
         <div className="stories-intro webapp-controls">
-          <div className="webapp-panel-heading"><span className="stories-kicker">DIY RECEIPT MAKER</span><small>DRAG · DROP · CLICK</small></div>
-          <h1>Design it<br /><em>your way.</em></h1>
-          <p>Click a tool, drag pieces around, and build a receipt that feels completely yours.</p>
+          <div className="webapp-panel-heading"><span className="stories-kicker">YEAR-END RECEIPTS</span><small>DRAG · DROP · CLICK</small></div>
+          <h1>Your year together,<br /><em>itemised.</em></h1>
+          <p>Make a receipt for your partner or your best friend: the moments, the inside jokes, a photo. Then share it and tag them.</p>
 
           <nav ref={toolTabsRef} className="diy-tool-tabs" aria-label="Design tools">
             {([{id:"content",icon:"✎",label:"Content"},{id:"style",icon:"◐",label:"Style"},{id:"photo",icon:"◎",label:"Photo"},{id:"stickers",icon:"✦",label:"Stickers"}] as Array<{id:ToolTab;icon:string;label:string}>).map((tool) => <button type="button" key={tool.id} className={activeTool === tool.id ? "active" : ""} aria-pressed={activeTool === tool.id} onClick={() => setActiveTool(tool.id)}><span>{tool.icon}</span><b>{tool.label}</b></button>)}

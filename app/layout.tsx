@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const protocol = requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const base = new URL(`${protocol}://${host}`);
   const title = "Papermint Stories — Some moments deserve a receipt";
-  const description = "Turn a friendship, a month, or a beautiful mess into a shareable story receipt.";
+  const description = "Turn your year with your partner or best friend into a shareable story receipt.";
   const socialImage = new URL("/og-stories.png", base).toString();
 
   return {

@@ -6,8 +6,22 @@ import type { ReceiptTemplate } from "../types";
  */
 export const builtInTemplates: ReceiptTemplate[] = [
   {
+    // The year-end receipt for two: a couple or best friends. First, because it is the launch audience.
+    id: "builtin-us", name: "Our year", builtIn: true,
+    kind: "us", tone: "warm", decoration: "classic", accent: "coral",
+    fontStyle: "editorial", paperTone: "blush", edgeStyle: "torn", textScale: 1.08,
+    note: "One more year of us, itemised.",
+    total: "Worth every moment.",
+    items: [
+      { label: "Photos of us I kept", quantity: "× 214" },
+      { label: "Meals we shared", quantity: "× 96" },
+      { label: "Inside jokes added", quantity: "× 12" },
+      { label: "Days I was glad it was you", quantity: "× ALL" },
+    ],
+  },
+  {
     // Year-end, when everyone is posting a recap: a whole year as one receipt.
-    // Listed first so it is the one people see in December.
+    // Kept near the top so it is seen in December.
     id: "builtin-year", name: "Year in review", builtIn: true,
     kind: "year", tone: "warm", decoration: "playful", accent: "mustard",
     fontStyle: "editorial", paperTone: "cream", edgeStyle: "torn", textScale: 1.08,

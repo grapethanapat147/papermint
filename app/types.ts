@@ -1,4 +1,4 @@
-export type StoryKind = "friendship" | "month" | "trip" | "work" | "era" | "year";
+export type StoryKind = "friendship" | "month" | "trip" | "work" | "era" | "year" | "us";
 export type Tone = "warm" | "funny" | "honest";
 export type Decoration = "classic" | "botanical" | "mono" | "playful";
 export type Accent = "coral" | "sage" | "ink" | "mustard" | "lavender" | "blue";
