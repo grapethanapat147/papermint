@@ -11,7 +11,14 @@ const { d1, r2 } = hostingConfig;
 // macOS Seatbelt blocks FSEvents, so Codex previews need polling for HMR.
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 
+// Sites ignores these names. They only matter for a direct Cloudflare deploy
+// (`npm run deploy:cf`), which sets them so the Worker and bucket are Papermint's own.
+const workerName = process.env.CF_WORKER_NAME;
+// An empty CF_R2_BUCKET deploys with no bucket: handoff, "Describe it" and counts answer 503.
+const r2BucketName = process.env.CF_R2_BUCKET ?? "site-creator-r2";
+
 const localBindingConfig = {
+  ...(workerName ? { name: workerName } : {}),
   main: "./worker/index.ts",
   compatibility_flags: ["nodejs_compat"],
   d1_databases: d1
@@ -23,11 +30,11 @@ const localBindingConfig = {
         },
       ]
     : [],
-  r2_buckets: r2
+  r2_buckets: r2 && r2BucketName
     ? [
         {
           binding: r2,
-          bucket_name: "site-creator-r2",
+          bucket_name: r2BucketName,
         },
       ]
     : [],

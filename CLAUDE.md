@@ -64,6 +64,19 @@ photo upload and the share modal.
 
 The local development server normally runs at `http://localhost:3000`.
 
+## Direct Cloudflare deploy (alternative to Sites)
+
+`npm run deploy:cf` builds with `CF_WORKER_NAME=papermint` and
+`CF_R2_BUCKET=papermint-handoff`, then runs `wrangler deploy` against the config
+the build writes to `dist/server/wrangler.json`. One-time setup on the Cloudflare
+account: `wrangler r2 bucket create papermint-handoff` and
+`wrangler secret put ANTHROPIC_API_KEY` (after the first deploy). Without those
+env vars the build is unchanged, so Sites deploys are not affected.
+`npm run deploy:cf:no-r2` deploys with no bucket (an empty `CF_R2_BUCKET`): the
+editor, export, share links and QR work; handoff, "Describe it" and counts answer 503.
+As of 2026-12-01 it is live that way at https://papermint.grapethanapat147.workers.dev
+(R2 was not yet enabled on that account).
+
 ## Routes
 
 - `/` — Main Papermint DIY Receipt Editor for consumers.

@@ -12,7 +12,9 @@
     "test": "npm run build && node --test tests/*.test.mjs && npm run test:unit",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
-    "test:unit": "vitest run"
+    "test:unit": "vitest run",
+    "deploy:cf": "CF_WORKER_NAME=papermint CF_R2_BUCKET=papermint-handoff npm run build && wrangler deploy",
+    "deploy:cf:no-r2": "CF_WORKER_NAME=papermint CF_R2_BUCKET= npm run build && wrangler deploy"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.4.0",
